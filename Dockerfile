@@ -22,6 +22,7 @@ RUN apt update -qq && apt install -y -qq git \
     && git config --global --add safe.directory '*'
 
 COPY --from=builder /root/builder/semgrep-rules /media/semgrep-rules
+COPY files/run-semgrep.sh /usr/local/bin/
 
 ENV SEMGREP_SEND_METRICS="off"
 ENV SEMGREP_ENABLE_VERSION_CHECK=0
@@ -112,4 +113,4 @@ ENV SEMGREP_RULES="/media/semgrep-rules \
 
 WORKDIR /media/workdir
 
-CMD [ "semgrep", "ci", "--output", "test-results/semgrep-results.txt" ]
+CMD [ "run-semgrep.sh" ]
